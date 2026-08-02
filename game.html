@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mini Car Racing</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial;
+}
+
+body{
+background:#111;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+overflow:hidden;
+}
+
+#game{
+width:300px;
+height:600px;
+background:#555;
+position:relative;
+overflow:hidden;
+border:5px solid white;
+}
+
+#road{
+position:absolute;
+width:10px;
+height:600px;
+left:145px;
+background:repeating-linear-gradient(
+white 0 30px,
+transparent 30px 60px
+);
+animation:road 0.3s linear infinite;
+}
+
+@keyframes road{
+from{transform:translateY(0);}
+to{transform:translateY(60px);}
+}
+
+#car{
+position:absolute;
+bottom:20px;
+left:125px;
+width:50px;
+height:80px;
+background:red;
+border-radius:10px;
+}
+
+.enemy{
+position:absolute;
+width:50px;
+height:80px;
+background:yellow;
+border-radius:10px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Game Area -->
+<div id="game">
+
+<div id="road"></div>
+
+<!-- Player Car -->
+<div id="car"></div>
+
+<!-- Enemy Car -->
+<div id="enemy" class="enemy"></div>
+
+</div>
+
+<script>
+// Enemy ki starting position
+let enemy=document.getElementById("enemy");
+let car=document.getElementById("car");
+
+let enemyY=-100;
+let enemyX=Math.random()*250;
+
+enemy.style.left=enemyX+"px";
+
+document.addEventListener("keydown",e=>{
+
+let x=car.offsetLeft;
+
+if(e.key=="ArrowLeft" && x>0){
+car.style.left=(x-20)+"px";
+}
+
+if(e.key=="ArrowRight" && x<250){
+car.style.left=(x+20)+"px";
+}
+
+});
+
+function game(){
+
+enemyY+=5;
+
+if(enemyY>600){
+enemyY=-100;
+enemyX=Math.random()*250;
+enemy.style.left=enemyX+"px";
+}
+
+enemy.style.top=enemyY+"px";
+
+// Collision
+if(
+enemyY+80>520 &&
+enemyY<600 &&
+Math.abs(enemyX-car.offsetLeft)<45
+){
+alert("Game Over!");
+location.reload();
+}
+
+requestAnimationFrame(game);
+
+}
+
+game();
+
+</script>
+
+</body>
+</html>
